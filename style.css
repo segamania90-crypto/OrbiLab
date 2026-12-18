@@ -17,12 +17,10 @@ li{background:#141a46cc;border:1px solid #ffffff1a;border-radius:1rem;margin:.5r
 li:hover{border-color:var(--a)}
 li a{text-decoration:none;font-weight:600;font-size:.85rem;border:1px solid var(--a);border-radius:2rem;padding:.25rem .8rem}
 li a:hover{background:var(--a);color:#0b1030}
-#camel{position:fixed;bottom:0;left:0;width:96px;cursor:grab;touch-action:none;user-select:none;z-index:2}
-#camel.drag{cursor:grabbing}#camel .leg{transform-box:fill-box;transform-origin:top;animation:step .7s infinite alternate ease-in-out}
-#camel .b{animation-delay:-.7s}@keyframes step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
-@media(prefers-reduced-motion:reduce){#camel .leg{animation:none}}
-
-#camel{width:120px}body{padding-bottom:8.5rem}footer{background:#ffffff12;border-radius:1rem;padding:1rem 1.2rem;font-size:.95rem}
+#camel{cursor:grab;touch-action:none;user-select:none;z-index:2;width:110px}
+#camel.drag{cursor:grabbing}
+@media(max-width:480px){#camel{width:80px}}
+body{padding-bottom:8.5rem}footer{background:#ffffff12;border-radius:1rem;padding:1rem 1.2rem;font-size:.95rem}
 
 /* шрифт с ровными казахскими буквами */
 h1{font-family:Montserrat,system-ui,sans-serif;font-weight:600}
