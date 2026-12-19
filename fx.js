@@ -45,10 +45,16 @@ tip.style.cssText='position:absolute;left:50%;bottom:110%;transform:translateX(-
 m.appendChild(tip);
 const tipKey='camel-tip-shown';
 if(!sessionStorage.getItem(tipKey)){setTimeout(()=>{tip.style.opacity='1';setTimeout(()=>tip.style.opacity='0',5000)},2000)}
-// стартовая позиция: правый нижний угол (абсолютные координаты от левого верхнего)
-// используем реальную ширину/высоту элемента после вставки в DOM
-let x=innerWidth-m.offsetWidth-16,y=innerHeight-m.offsetHeight-16,held=false,rest=0,dx,dy,last,draggedOnce=false;
+// старт: случайный угол, полёт по восьмёрке
+let T=0,x=0,y=0,held=false,rest=0,dx,dy,last,draggedOnce=false;
 const place=tilt=>{m.style.transform=`translate(${x}px,${y}px) rotate(${tilt}deg)`};
+// маршрут: восьмёрка по диагоналям
+function route(){const w=innerWidth-m.offsetWidth,h=innerHeight-m.offsetHeight,side=Math.floor(T/(2*Math.PI))%2?-1:1,u=Math.sin(T),v=Math.sin(2*T)*.22;
+return[w/2*(1+side*(u-v)),h/2*(1+u+v)]}
+// 4 угла: BR=π/2, TL=3π/2, BL=5π/2, TR=7π/2
+const corners=[Math.PI/2,3*Math.PI/2,5*Math.PI/2,7*Math.PI/2];
+T=corners[Math.floor(Math.random()*4)];
+[x,y]=route();
 place(0);
 // сохранение позиции в sessionStorage
 const posKey='camel-pos';
@@ -57,15 +63,17 @@ function savePos(){try{sessionStorage.setItem(posKey,JSON.stringify({x,y}))}catc
 // ограничение позиции в пределах экрана
 function clampPos(){const w=m.offsetWidth,h=m.offsetHeight;x=Math.max(0,Math.min(x,innerWidth-w));y=Math.max(0,Math.min(y,innerHeight-h));place(0)}
 addEventListener('resize',clampPos);
-// лёгкое покачивание на месте
-let swayT=0;
-function sway(now){if(held||draggedOnce)return;swayT+=0.002;place(Math.sin(swayT)*3);requestAnimationFrame(sway)}
-requestAnimationFrame(sway);
+// полёт по восьмёрке
+if(!still)(function fly(now){
+const d=Math.min(50,now-(last||now));last=now;
+if(!held&&now>rest){T+=d*.00028;const[px,py]=route();x+=(px-x)*.04;y+=(py-y)*.04}
+if(!held)place(Math.sin(now/900)*8);requestAnimationFrame(fly)})(performance.now());
 // перетаскивание
 m.onpointerdown=e=>{held=true;m.setPointerCapture(e.pointerId);m.classList.add('drag');dx=e.clientX-x;dy=e.clientY-y;
 if(!draggedOnce){draggedOnce=true;tip.style.opacity='0';sessionStorage.setItem(tipKey,'1')};savePos()};
 m.onpointermove=e=>{if(!held)return;x=e.clientX-dx;y=e.clientY-dy;place(0);savePos()};
-m.onpointerup=m.onpointercancel=()=>{held=false;m.classList.remove('drag');savePos()};
+m.onpointerup=m.onpointercancel=()=>{held=false;rest=performance.now()+8000;m.classList.remove('drag');savePos()};
+if(still){x=innerWidth-m.offsetWidth;y=innerHeight-m.offsetHeight;place(0)}
 // сохраняем место при смене языка
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('pos',scrollY);savePos()}catch{}}));
 try{const pos=+sessionStorage.getItem('pos');sessionStorage.removeItem('pos');
