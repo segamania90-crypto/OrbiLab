@@ -15,7 +15,7 @@ const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random(
 function draw(t){g.clearRect(0,0,W,H);g.fillStyle='#fff';
 for(const[x,y,p]of stars){g.globalAlpha=.3+.3*Math.sin(t/700+p);g.fillRect(x*W,y*H,2,2)}
 const{x:X,y:Y,R}=globe();g.globalAlpha=1;
-const o=g.createRadialGradient(X-R*.35,Y-R*.35,R*.1,X,Y,R*1.15);o.addColorStop(0,'#2f6fb5cc');o.addColorStop(.75,'#14285ecc');o.addColorStop(.87,'#5ee6d244');o.addColorStop(1,'#5ee6d200');
+const o=g.createRadialGradient(X-R*.35,Y-R*.35,R*.1,X,Y,R*1.15);o.addColorStop(0,'#2f6fb5cc');o.addColorStop(.75,'#14285ecc');o.addColorStop(.87,'#19D3FF44');o.addColorStop(1,'#19D3FF00');
 g.fillStyle=o;g.beginPath();g.arc(X,Y,R*1.15,0,7);g.fill();
 if(!grab&&!still){ry+=vy;vy+=(.0025-vy)*.03}
 const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),k=Math.max(2,R/110);g.fillStyle='#7df5c9';

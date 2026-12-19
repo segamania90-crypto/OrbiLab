@@ -5,8 +5,8 @@ ul{padding:0}li{display:flex;gap:1rem;padding:.6rem 0;border-bottom:1px solid #8
 .brand{margin-right:auto;font-size:1.25rem;color:var(--a)}
 
 /* OrbiLab: ночное небо и караван */
-:root{color-scheme:dark;--a:#5ee6d2;--sand:#ffbe5c}
-body{font-family:Montserrat,system-ui,sans-serif;color:#eef2ff;background:#0b1030 linear-gradient(#0b1030,#1b1650 60%,#2a1b55) fixed;padding-bottom:7rem}
+:root{color-scheme:dark;--a:#19D3FF;--sand:#B6FF3B}
+body{font-family:Montserrat,system-ui,sans-serif;color:#eef2ff;background:#07123A linear-gradient(#07123A,#0B1A52 60%,#102468) fixed;padding-bottom:7rem}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .brand{display:flex;align-items:center;gap:.5rem;font:700 1.6rem Unbounded,Montserrat,sans-serif;color:#fff}
 .brand i{color:var(--sand);font-style:normal}.brand svg{width:2.2rem;height:2.2rem}
@@ -14,15 +14,16 @@ nav{flex-direction:column;align-items:stretch;gap:.6rem;padding:.7rem .75rem .9r
 .nav-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .nav-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:.9rem}
-#q{width:100%;background:#0f1438e6;color:#fff;border:1px solid #5ee6d266;border-radius:2rem;padding:.7rem 1.2rem;font:inherit;backdrop-filter:blur(8px)}
+#q{width:100%;background:#07123Ae6;color:#fff;border:1px solid #19D3FF66;border-radius:2rem;padding:.7rem 1.2rem;font:inherit;backdrop-filter:blur(8px)}
 #q::placeholder{color:#888a}
-#q:focus{outline:none;border-color:#5ee6d2;box-shadow:0 0 0 3px #5ee6d233}
+#q:focus{outline:none;border-color:#19D3FF;box-shadow:0 0 0 3px #19D3FF33}
 h1{font-family:Unbounded,Montserrat,sans-serif;font-size:clamp(1.6rem,6vw,2.6rem);margin-top:2.5rem}
 input{background:#ffffff14;color:#fff;border-radius:2rem;padding:1rem 1.4rem}
-li{background:#141a46cc;border:1px solid #ffffff1a;border-radius:1rem;margin:.5rem 0;padding:.8rem 1rem;align-items:center}
+li{background:#0F2266cc;border:1px solid #2A4BB8;border-radius:1rem;margin:.5rem 0;padding:.8rem 1rem;align-items:center}
 li:hover{border-color:var(--a)}
 li a{text-decoration:none;font-weight:600;font-size:.85rem;border:1px solid var(--a);border-radius:2rem;padding:.25rem .8rem}
-li a:hover{background:var(--a);color:#0b1030}
+li a[href*="yesim"]{background:#3D7BFF;color:#fff;border-color:#3D7BFF}
+li a:hover{background:var(--a);color:#07123A}
 #camel{cursor:grab;touch-action:none;user-select:none;z-index:2;width:110px}
 #camel.drag{cursor:grabbing}
 @media(max-width:480px){#camel{width:80px}}
@@ -33,13 +34,13 @@ h1{font-family:Montserrat,system-ui,sans-serif;font-weight:600}
 
 /* кнопки языков: порядок EN, ES, KZ, RU */
 nav{gap:.5rem}
-nav a{min-width:2.7rem;text-align:center;padding:.45rem .5rem;border-radius:.7rem;border:1px solid #5ee6d266;background:#ffffff0f;box-shadow:0 4px 0 #05081c;transition:transform .12s,box-shadow .12s,background .2s}
-nav a:hover{background:#5ee6d233;transform:translateY(-2px);box-shadow:0 6px 0 #05081c}
+nav a{min-width:2.7rem;text-align:center;padding:.45rem .5rem;border-radius:.7rem;border:1px solid #19D3FF66;background:#0F2266;box-shadow:0 4px 0 #05081c;transition:transform .12s,box-shadow .12s,background .2s}
+nav a:hover{background:#19D3FF33;transform:translateY(-2px);box-shadow:0 6px 0 #05081c}
 nav a:active{transform:translateY(3px);box-shadow:0 1px 0 #05081c}
 nav a[lang=en]{order:1}nav a[lang=es]{order:2}nav a[lang=kk]{order:3}nav a[lang=ru]{order:4}
-html[lang=en] nav a[lang=en],html[lang=es] nav a[lang=es],html[lang=kk] nav a[lang=kk],html[lang=ru] nav a[lang=ru]{background:linear-gradient(135deg,#ffbe5c,#ff8f6b);border-color:#ffd99a;color:#14102e}
+html[lang=en] nav a[lang=en],html[lang=es] nav a[lang=es],html[lang=kk] nav a[lang=kk],html[lang=ru] nav a[lang=ru]{background:linear-gradient(135deg,#B6FF3B,#7FE02B);border-color:#D9FF8F;color:#07123A}
 
 /* шапка всегда наверху */
-nav{position:sticky;top:0;z-index:3;margin:0 -.75rem;padding:.7rem .75rem .9rem;background:#0f1438e6;backdrop-filter:blur(8px);border-radius:0 0 1rem 1rem}
+nav{position:sticky;top:0;z-index:3;margin:0 -.75rem;padding:.7rem .75rem .9rem;background:#07123Ae6;backdrop-filter:blur(8px);border-radius:0 0 1rem 1rem}
 
 h2{font-family:Montserrat,sans-serif;margin:2rem 0 .3rem}.steps{padding-left:1.2rem}.steps li{display:list-item;border:0;background:none;padding:.25rem 0;margin:0}.how{font-weight:600}
