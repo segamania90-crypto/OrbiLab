@@ -1,14 +1,14 @@
 # BUGS.md
 
-| Что нашли | Шаги | Ожидалось | Получилось | Статус |
+| Issue found | Steps | Expected | Actual | Status |
 |-----------|------|-----------|------------|--------|
-| В казахском подвале: «Біздің сілтеме арқылы» и «Сіз үшін баға өзгермейді» | Открыть /kk/ | «Біздің сілтеме арқылы сатып алсаңыз, сатушыдан комиссия аламыз, бірақ сіз үшін баға өзгермейді.» | Были старые варианты | Исправлено в коде |
-| Казахские тексты: перед публикацией проверить у носителя | — | — | — | Открыто |
-| Ссылки Airalo и Yesim одинаковые для всех стран (заглушки до Travelpayouts) | Открыть любую страницу, навести на ссылки | Уникальные ссылки с параметрами страны | Все страны ведут на общие страницы | Открыто |
-| hreflang не добавлен: требует полный адрес домена, домена пока нет | — | — | — | Отложено |
-| Название Türkiye в английской версии зависело от браузера (Intl.DisplayNames) | Открыть /en/, поискать Turkey | Единое название Türkiye | Браузер возвращал Turkey или Türkiye | Исправлено (явное переопределение в data.json) |
-| Поиск «turkey» не находил страну | На любом языке ввести turkey в поиск | Страна находится | Ничего не находится | Закрыто по решению владельца, не баг (сайт использует официальное название Türkiye, алиас для «turkey» не добавлен намеренно) |
-| Кнопки языков на страницах install растянулись столбиком после правки шапки | Открыть /en/install/ | Кнопки в одну строку | Кнопки в столбик на всю ширину | Исправлено |
-| Маскот улетал за экран после смены позиционирования | Перетащить маскота, перезагрузить страницу | Маскот в углу | Маскот улетал за экран | Исправлено |
-| Порядок кнопок языков в HTML на главных страницах (RU, ES, EN, KZ) не совпадает с визуальным (EN, ES, KZ, RU), это влияет на Tab и скринридер | Открыть /en/, нажать Tab | Порядок Tab совпадает с визуальным | Tab идёт RU→ES→EN→KZ | Открыто, низкий приоритет |
-| Шапка на мобильных (до 600 px) смещена влево | Открыть любую главную страницу (ru, kk, es, en) на ширине до 600 px | Шапка по центру, края совпадают с полем поиска и списком стран | Логотип и кнопки языков прижаты влево, справа пустое место, края не совпадают с полем поиска и списком стран | Исправлено (media-запрос в style.css: кнопки языков в 4 равные колонки, логотип по центру), коммит 11ddd6d, низкий приоритет |
+| In Kazakh footer: «Біздің сілтеме арқылы» and «Сіз үшін баға өзгермейді» | Open /kk/ | «Біздің сілтеме арқылы сатып алсаңыз, сатушыдан комиссия аламыз, бірақ сіз үшін баға өзгермейді.» | Old variants were present | Fixed in code |
+| Kazakh texts: verify with a native speaker before publication | — | — | — | Open |
+| Airalo and Yesim links are the same for all countries (placeholders until Travelpayouts) | Open any page, hover over links | Unique links with country parameters | All countries lead to common pages | Open |
+| hreflang not added: requires full domain address, no domain yet | — | — | — | Deferred |
+| Türkiye name in English version depended on browser (Intl.DisplayNames) | Open /en/, search for Turkey | Single name Türkiye | Browser returned Turkey or Türkiye | Fixed (explicit override in data.json) |
+| Search for «turkey» did not find the country | Enter turkey in search in any language | Country is found | Nothing is found | Closed by owner's decision, not a bug (site uses official name Türkiye, alias for «turkey» not added intentionally) |
+| Language buttons on install pages stretched in a column after header fix | Open /en/install/ | Buttons in one row | Buttons in a column full width | Fixed |
+| Mascot flew off screen after positioning change | Drag mascot, reload page | Mascot in corner | Mascot flew off screen | Fixed |
+| Language button order in HTML on main pages (RU, ES, EN, KZ) does not match visual (EN, ES, KZ, RU), this affects Tab and screen reader | Open /en/, press Tab | Tab order matches visual | Tab goes RU→ES→EN→KZ | Open, low priority |
+| Header on mobile (up to 600 px) shifted left | Open any main page (ru, kk, es, en) at width up to 600 px | Header centered, edges match search field and country list | Logo and language buttons pressed to left, empty space on right, edges do not match search field and country list | Fixed (media query in style.css: language buttons in 4 equal columns, logo centered), commit 11ddd6d, low priority |
