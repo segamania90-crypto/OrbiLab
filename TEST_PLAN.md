@@ -28,15 +28,15 @@
 | L1 | Languages | Auto language selection by browser | Site opens in language matching browser language (RU, KZ, ES, EN; EN as fallback) | Not run |
 | L2 | Languages | Language switching | Four language buttons present and clickable | Not run |
 | L3 | Languages | Button order | Header language button order: EN, ES, KZ, RU | Not run |
-| S1 | Search | Search without diacritics | Search works ignoring diacritics | Not run |
+| S1 | Search | Search without diacritics | Search works ignoring diacritics | Passed |
 | S2 | Search | Search by English country name | Country found by English name | Not run |
-| S3 | Search | Search by aliases | Search by usa, uk, burma, czechia finds the country | Not run |
-| S4 | Search | Case | Search is case-insensitive | Not run |
-| S5 | Search | Empty result | No matches shows empty result | Not run |
-| S6 | Search | "turkey" alias | "turkey" finds nothing (expected by owner's decision) | Not run |
+| S3 | Search | Search by aliases | Search by usa, uk, burma, czechia finds the country | Passed |
+| S4 | Search | Case | Search is case-insensitive | Passed |
+| S5 | Search | Empty result | No matches shows empty result | Passed |
+| S6 | Search | "turkey" alias | "turkey" finds nothing (expected by owner's decision) | Passed (failed on first run, fixed in fd6cfc1, re-tested) |
 | C1 | Catalog | Countries displayed | All partner countries listed | Not run |
 | C2 | Catalog | Country names language | Names shown in the selected language | Not run |
-| C3 | Catalog | Türkiye | Türkiye shown in the English version | Not run |
+| C3 | Catalog | Türkiye | Türkiye shown in the English version | Passed |
 | Lk1 | Links | Airalo and Yesim links open | Links open in a new tab | Not run |
 | Lk2 | Links | rel="sponsored" | Links have rel="sponsored" | Not run |
 | Lk3 | Links | Stub links | Links lead to common pages (stubs until Travelpayouts) | Not run |
@@ -49,6 +49,10 @@
 | A1 | Accessibility | Tab order | Tab order follows visual order (known issue: currently RU, ES, EN, KZ, see BUGS.md) | Not run |
 | A2 | Accessibility | aria-label | Links have aria-label | Not run |
 | E1 | Error handling | data.json load error | Error message shown if data.json fails to load | Not run |
+
+## Test run log
+
+20.12.2026, Chrome desktop, EN version, local server and published site. Rows not listed above were not run.
 
 ## 4. Known issues
 
