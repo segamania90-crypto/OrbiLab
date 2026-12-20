@@ -1,0 +1,55 @@
+# Test Plan — OrbiLab
+
+## 1. Scope
+
+**Tested:**
+- OrbiLab website — multilingual eSIM catalog (RU, KZ, ES, EN)
+- Four languages: Russian, Kazakh, Spanish, English
+- Country catalog with search
+- eSIM install pages in all four languages
+- Airalo and Yesim affiliate links
+- Header (desktop and mobile up to 600 px)
+- Mascot
+
+**Not tested:**
+- Server-side part — the site has none (static HTML/CSS/JS only)
+
+## 2. Test environment
+
+- Browsers: Chrome, Firefox, Safari, Edge
+- Devices: PC, phone
+- Screen widths: up to 600 px and above
+- Site under test: https://orbilab.segamania90.workers.dev
+
+## 3. Test checklist
+
+| ID | Area | Check | Expected result | Status |
+|----|------|-------|-----------------|--------|
+| L1 | Languages | Auto language selection by browser | Site opens in language matching browser language (RU, KZ, ES, EN; EN as fallback) | Not run |
+| L2 | Languages | Language switching | Four language buttons present and clickable | Not run |
+| L3 | Languages | Button order | Header language button order: EN, ES, KZ, RU | Not run |
+| S1 | Search | Search without diacritics | Search works ignoring diacritics | Not run |
+| S2 | Search | Search by English country name | Country found by English name | Not run |
+| S3 | Search | Search by aliases | Search by usa, uk, burma, czechia finds the country | Not run |
+| S4 | Search | Case | Search is case-insensitive | Not run |
+| S5 | Search | Empty result | No matches shows empty result | Not run |
+| S6 | Search | "turkey" alias | "turkey" finds nothing (expected by owner's decision) | Not run |
+| C1 | Catalog | Countries displayed | All partner countries listed | Not run |
+| C2 | Catalog | Country names language | Names shown in the selected language | Not run |
+| C3 | Catalog | Türkiye | Türkiye shown in the English version | Not run |
+| Lk1 | Links | Airalo and Yesim links open | Links open in a new tab | Not run |
+| Lk2 | Links | rel="sponsored" | Links have rel="sponsored" | Not run |
+| Lk3 | Links | Stub links | Links lead to common pages (stubs until Travelpayouts) | Not run |
+| IP1 | Install pages | Open on all 4 languages | Install pages open for RU, KZ, ES, EN | Not run |
+| IP2 | Install pages | Header | Header present on install pages | Not run |
+| Lay1 | Layout | Desktop header | Header displays correctly on desktop | Not run |
+| Lay2 | Layout | Mobile header (up to 600 px) | Logo centered, four language buttons in 4 equal columns full width | Not run |
+| Lay3 | Layout | Pinned search | Search field pinned in header | Not run |
+| Lay4 | Layout | Mascot | Mascot present, draggable, figure-8 flight | Not run |
+| A1 | Accessibility | Tab order | Tab order follows visual order (known issue: currently RU, ES, EN, KZ, see BUGS.md) | Not run |
+| A2 | Accessibility | aria-label | Links have aria-label | Not run |
+| E1 | Error handling | data.json load error | Error message shown if data.json fails to load | Not run |
+
+## 4. Known issues
+
+Known issues and fixes are tracked in [BUGS.md](./BUGS.md).
