@@ -26,8 +26,8 @@
 | ID | Area | Check | Expected result | Status |
 |----|------|-------|-----------------|--------|
 | L1 | Languages | Auto language selection by browser | Site opens in language matching browser language (RU, KZ, ES, EN; EN as fallback) | Not run |
-| L2 | Languages | Language switching | Four language buttons present and clickable | Not run |
-| L3 | Languages | Button order | Header language button order: EN, ES, KZ, RU | Not run |
+| L2 | Languages | Language switching | Four language buttons present and clickable | Passed |
+| L3 | Languages | Button order | Header language button order: EN, ES, KZ, RU | Passed |
 | S1 | Search | Search without diacritics | Search works ignoring diacritics | Passed |
 | S2 | Search | Search by English country name | Country found by English name | Not run |
 | S3 | Search | Search by aliases | Search by usa, uk, burma, czechia finds the country | Passed |
@@ -35,24 +35,28 @@
 | S5 | Search | Empty result | No matches shows empty result | Passed |
 | S6 | Search | "turkey" alias | "turkey" finds nothing (expected by owner's decision) | Passed (failed on first run, fixed in fd6cfc1, re-tested) |
 | C1 | Catalog | Countries displayed | All partner countries listed | Not run |
-| C2 | Catalog | Country names language | Names shown in the selected language | Not run |
+| C2 | Catalog | Country names language | Names shown in the selected language | Passed for EN, ES, RU; KZ pending native speaker review |
 | C3 | Catalog | Türkiye | Türkiye shown in the English version | Passed |
-| Lk1 | Links | Airalo and Yesim links open | Links open in a new tab | Not run |
-| Lk2 | Links | rel="sponsored" | Links have rel="sponsored" | Not run |
-| Lk3 | Links | Stub links | Links lead to common pages (stubs until Travelpayouts) | Not run |
-| IP1 | Install pages | Open on all 4 languages | Install pages open for RU, KZ, ES, EN | Not run |
-| IP2 | Install pages | Header | Header present on install pages | Not run |
-| Lay1 | Layout | Desktop header | Header displays correctly on desktop | Not run |
+| Lk1 | Links | Airalo and Yesim links open | Links open in a new tab | Passed (Yesim returned a one-time 403 from its own server on the first click, opened fine on retry) |
+| Lk2 | Links | rel="sponsored" | Links have rel="sponsored" | Passed |
+| Lk3 | Links | Stub links | Links lead to common pages (stubs until Travelpayouts) | Passed |
+| IP1 | Install pages | Open on all 4 languages | Install pages open for RU, KZ, ES, EN | Passed |
+| IP2 | Install pages | Header | Header present on install pages | Passed |
+| Lay1 | Layout | Desktop header | Header displays correctly on desktop | Passed |
 | Lay2 | Layout | Mobile header (up to 600 px) | Logo centered, four language buttons in 4 equal columns full width | Not run |
-| Lay3 | Layout | Pinned search | Search field pinned in header | Not run |
+| Lay3 | Layout | Pinned search | Search field pinned in header | Passed |
 | Lay4 | Layout | Mascot | Mascot present, draggable, figure-8 flight | Not run |
 | A1 | Accessibility | Tab order | Tab order follows visual order (known issue: currently RU, ES, EN, KZ, see BUGS.md) | Not run |
-| A2 | Accessibility | aria-label | Links have aria-label | Not run |
+| A2 | Accessibility | aria-label | Links have aria-label | Passed (checked on one country only: Afghanistan) |
 | E1 | Error handling | data.json load error | Error message shown if data.json fails to load | Not run |
 
 ## Test run log
 
-20.12.2026, Chrome desktop, EN version, local server and published site. Rows not listed above were not run.
+20.12.2026, Chrome desktop, published site (EN, ES, KZ, RU versions), plus local server for the search fix. Rows not marked Passed were not run.
+
+## Observations
+
+Language switching: the list of countries shifts slightly because country names are sorted per language and scroll position is preserved in pixels. Accepted by owner as normal behavior, not a bug.
 
 ## 4. Known issues
 
