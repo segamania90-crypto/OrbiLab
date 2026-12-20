@@ -25,7 +25,7 @@
 
 | ID | Area | Check | Expected result | Status |
 |----|------|-------|-----------------|--------|
-| L1 | Languages | Auto language selection by browser | Site opens in language matching browser language (RU, KZ, ES, EN; EN as fallback) | Not run |
+| L1 | Languages | Auto language selection by browser | Site opens in language matching browser language (RU, KZ, ES, EN; EN as fallback) | Passed |
 | L2 | Languages | Language switching | Four language buttons present and clickable | Passed |
 | L3 | Languages | Button order | Header language button order: EN, ES, KZ, RU | Passed |
 | S1 | Search | Search without diacritics | Search works ignoring diacritics | Passed |
@@ -54,11 +54,14 @@
 
 20.12.2026, Chrome desktop, published site (EN, ES, KZ, RU versions), plus local server for the search fix. Rows not marked Passed were not run. Also checked in Chrome device emulation (iPhone SE, 375 px).
 
+20.12.2026, Chrome desktop, published site. L1 (auto language selection) checked by changing the browser language order: kk first → /kk/; fr, es, en-US → /es/ (unsupported French is skipped, the first supported language is used); ru → /ru/; en → /en/ (ru and en reported by the owner). Not run: a language list with none of ru, kk, es, en (expected fallback /en/); planned for an automated test.
+
 ## Observations
 
 Language switching: the list of countries shifts slightly because country names are sorted per language and scroll position is preserved in pixels. Accepted by owner as normal behavior, not a bug.
 - Mascot tooltip ("Drag me!") appears intermittently, apparently not on every page load; owner decided not to investigate.
 - On narrow screens the mascot can partly leave the viewport at the edge during its flight path (seen on ES install page at 375 px); low priority, not investigated.
+- The chosen language is not remembered: opening the root / again triggers browser-language auto-selection and can override a manual language choice. By design, low priority, not a bug.
 
 ## 4. Known issues
 
