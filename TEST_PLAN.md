@@ -29,7 +29,7 @@
 | L2 | Languages | Language switching | Four language buttons present and clickable | Passed |
 | L3 | Languages | Button order | Header language button order: EN, ES, KZ, RU | Passed |
 | S1 | Search | Search without diacritics | Search works ignoring diacritics | Passed |
-| S2 | Search | Search by English country name | Country found by English name | Not run |
+| S2 | Search | Search by English country name | Country found by English name | Passed (checked: "germany" on RU, "spain" on ES) |
 | S3 | Search | Search by aliases | Search by usa, uk, burma, czechia finds the country | Passed |
 | S4 | Search | Case | Search is case-insensitive | Passed |
 | S5 | Search | Empty result | No matches shows empty result | Passed |
@@ -43,20 +43,22 @@
 | IP1 | Install pages | Open on all 4 languages | Install pages open for RU, KZ, ES, EN | Passed |
 | IP2 | Install pages | Header | Header present on install pages | Passed |
 | Lay1 | Layout | Desktop header | Header displays correctly on desktop | Passed |
-| Lay2 | Layout | Mobile header (up to 600 px) | Logo centered, four language buttons in 4 equal columns full width | Not run |
+| Lay2 | Layout | Mobile header (up to 600 px) | Logo centered, four language buttons in 4 equal columns full width | Passed (emulated 375 px, iPhone SE: main page and install page on EN; install page on ES; KZ and RU install pages not checked at this width) |
 | Lay3 | Layout | Pinned search | Search field pinned in header | Passed |
-| Lay4 | Layout | Mascot | Mascot present, draggable, figure-8 flight | Not run |
+| Lay4 | Layout | Mascot | Mascot present, draggable, figure-8 flight | Passed (flies, draggable, stops when released and resumes flying) |
 | A1 | Accessibility | Tab order | Tab order follows visual order (known issue: currently RU, ES, EN, KZ, see BUGS.md) | Not run |
 | A2 | Accessibility | aria-label | Links have aria-label | Passed (checked on one country only: Afghanistan) |
 | E1 | Error handling | data.json load error | Error message shown if data.json fails to load | Not run |
 
 ## Test run log
 
-20.12.2026, Chrome desktop, published site (EN, ES, KZ, RU versions), plus local server for the search fix. Rows not marked Passed were not run.
+20.12.2026, Chrome desktop, published site (EN, ES, KZ, RU versions), plus local server for the search fix. Rows not marked Passed were not run. Also checked in Chrome device emulation (iPhone SE, 375 px).
 
 ## Observations
 
 Language switching: the list of countries shifts slightly because country names are sorted per language and scroll position is preserved in pixels. Accepted by owner as normal behavior, not a bug.
+- Mascot tooltip ("Drag me!") appears intermittently, apparently not on every page load; owner decided not to investigate.
+- On narrow screens the mascot can partly leave the viewport at the edge during its flight path (seen on ES install page at 375 px); low priority, not investigated.
 
 ## 4. Known issues
 
