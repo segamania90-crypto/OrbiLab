@@ -34,7 +34,7 @@
 | S4 | Search | Case | Search is case-insensitive | Passed |
 | S5 | Search | Empty result | No matches shows empty result | Passed |
 | S6 | Search | "turkey" alias | "turkey" finds nothing (expected by owner's decision) | Passed (failed on first run, fixed in fd6cfc1, re-tested) |
-| C1 | Catalog | Countries displayed | All partner countries listed | Not run |
+| C1 | Catalog | Countries displayed | All partner countries listed | Passed |
 | C2 | Catalog | Country names language | Names shown in the selected language | Passed for EN, ES, RU; KZ pending native speaker review |
 | C3 | Catalog | Türkiye | Türkiye shown in the English version | Passed |
 | Lk1 | Links | Airalo and Yesim links open | Links open in a new tab | Passed (Yesim returned a one-time 403 from its own server on the first click, opened fine on retry) |
@@ -56,12 +56,15 @@
 
 20.12.2026, Chrome desktop, published site. L1 (auto language selection) checked by changing the browser language order: kk first → /kk/; fr, es, en-US → /es/ (unsupported French is skipped, the first supported language is used); ru → /ru/; en → /en/ (ru and en reported by the owner). Not run: a language list with none of ru, kk, es, en (expected fallback /en/); planned for an automated test.
 
+20.12.2026, Chrome desktop, published site. C1 (countries displayed): data.json contains 224 unique country codes (no duplicates, no missing Kazakh names, no aliases pointing to missing codes). The console command document.querySelectorAll('#list li').length returned 224 on /en/, /es/, /kk/ and /ru/. Only the number of rows was verified, not the correctness of every country name.
+
 ## Observations
 
 Language switching: the list of countries shifts slightly because country names are sorted per language and scroll position is preserved in pixels. Accepted by owner as normal behavior, not a bug.
 - Mascot tooltip ("Drag me!") appears intermittently, apparently not on every page load; owner decided not to investigate.
 - On narrow screens the mascot can partly leave the viewport at the edge during its flight path (seen on ES install page at 375 px); low priority, not investigated.
 - The chosen language is not remembered: opening the root / again triggers browser-language auto-selection and can override a manual language choice. By design, low priority, not a bug.
+- Country names for RU, ES and EN are generated in the browser (Intl.DisplayNames), only KK names are stored in data.json, so names may differ slightly between browsers. To be checked in Firefox, Safari and Edge (see bug 9 in BUGS.md).
 
 ## 4. Known issues
 
